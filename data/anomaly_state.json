@@ -1,0 +1,234 @@
+{
+  "scanned_at": "2026-06-07T14:45:26.109431+00:00",
+  "results": [
+    {
+      "symbol": "USDCAD",
+      "price": 1.3882,
+      "composite": 0.199,
+      "fired": [],
+      "dominant": null,
+      "direction": null,
+      "actionable": false,
+      "ret_30": 0.0155,
+      "detectors": {
+        "price_dislocation": {
+          "fired": false,
+          "value": 1.61,
+          "sev": 0.402
+        },
+        "return_outlier": {
+          "fired": false,
+          "value": -0.82,
+          "sev": 0.137
+        },
+        "volume_spike": {
+          "fired": false,
+          "value": 0.0,
+          "sev": 0.0
+        },
+        "vol_regime": {
+          "fired": false,
+          "value": 0.65,
+          "sev": 0.0
+        },
+        "momentum_extreme": {
+          "fired": false,
+          "value": 0.0155,
+          "sev": 0.388
+        }
+      },
+      "ts": "2026-06-07T14:45:25.400579+00:00"
+    },
+    {
+      "symbol": "USDJPY",
+      "price": 159.86,
+      "composite": 0.085,
+      "fired": [],
+      "dominant": null,
+      "direction": null,
+      "actionable": false,
+      "ret_30": 0.0024,
+      "detectors": {
+        "price_dislocation": {
+          "fired": false,
+          "value": 1.1,
+          "sev": 0.274
+        },
+        "return_outlier": {
+          "fired": false,
+          "value": -0.31,
+          "sev": 0.051
+        },
+        "volume_spike": {
+          "fired": false,
+          "value": 0.0,
+          "sev": 0.0
+        },
+        "vol_regime": {
+          "fired": false,
+          "value": 0.23,
+          "sev": 0.0
+        },
+        "momentum_extreme": {
+          "fired": false,
+          "value": 0.0024,
+          "sev": 0.06
+        }
+      },
+      "ts": "2026-06-07T14:45:23.900695+00:00"
+    },
+    {
+      "symbol": "USDCHF",
+      "price": 0.7882,
+      "composite": 0.085,
+      "fired": [],
+      "dominant": null,
+      "direction": null,
+      "actionable": false,
+      "ret_30": 0.0044,
+      "detectors": {
+        "price_dislocation": {
+          "fired": false,
+          "value": 0.96,
+          "sev": 0.24
+        },
+        "return_outlier": {
+          "fired": false,
+          "value": 0.06,
+          "sev": 0.01
+        },
+        "volume_spike": {
+          "fired": false,
+          "value": 0.0,
+          "sev": 0.0
+        },
+        "vol_regime": {
+          "fired": false,
+          "value": 1.11,
+          "sev": 0.045
+        },
+        "momentum_extreme": {
+          "fired": false,
+          "value": 0.0044,
+          "sev": 0.111
+        }
+      },
+      "ts": "2026-06-07T14:45:26.108709+00:00"
+    },
+    {
+      "symbol": "EURUSD",
+      "price": 1.164,
+      "composite": 0.059,
+      "fired": [],
+      "dominant": null,
+      "direction": null,
+      "actionable": false,
+      "ret_30": -0.0046,
+      "detectors": {
+        "price_dislocation": {
+          "fired": false,
+          "value": -0.62,
+          "sev": 0.154
+        },
+        "return_outlier": {
+          "fired": false,
+          "value": 0.18,
+          "sev": 0.03
+        },
+        "volume_spike": {
+          "fired": false,
+          "value": 0.0,
+          "sev": 0.0
+        },
+        "vol_regime": {
+          "fired": false,
+          "value": 0.64,
+          "sev": 0.0
+        },
+        "momentum_extreme": {
+          "fired": false,
+          "value": -0.0046,
+          "sev": 0.092
+        }
+      },
+      "ts": "2026-06-07T14:45:22.457586+00:00"
+    },
+    {
+      "symbol": "AUDUSD",
+      "price": 0.7141,
+      "composite": 0.052,
+      "fired": [],
+      "dominant": null,
+      "direction": null,
+      "actionable": false,
+      "ret_30": -0.0018,
+      "detectors": {
+        "price_dislocation": {
+          "fired": false,
+          "value": -0.78,
+          "sev": 0.195
+        },
+        "return_outlier": {
+          "fired": false,
+          "value": -0.04,
+          "sev": 0.006
+        },
+        "volume_spike": {
+          "fired": false,
+          "value": 0.0,
+          "sev": 0.0
+        },
+        "vol_regime": {
+          "fired": false,
+          "value": 0.78,
+          "sev": 0.0
+        },
+        "momentum_extreme": {
+          "fired": false,
+          "value": -0.0018,
+          "sev": 0.036
+        }
+      },
+      "ts": "2026-06-07T14:45:24.590466+00:00"
+    },
+    {
+      "symbol": "GBPUSD",
+      "price": 1.3467,
+      "composite": 0.039,
+      "fired": [],
+      "dominant": null,
+      "direction": null,
+      "actionable": false,
+      "ret_30": -0.003,
+      "detectors": {
+        "price_dislocation": {
+          "fired": false,
+          "value": -0.26,
+          "sev": 0.066
+        },
+        "return_outlier": {
+          "fired": false,
+          "value": 0.31,
+          "sev": 0.051
+        },
+        "volume_spike": {
+          "fired": false,
+          "value": 0.0,
+          "sev": 0.0
+        },
+        "vol_regime": {
+          "fired": false,
+          "value": 0.67,
+          "sev": 0.0
+        },
+        "momentum_extreme": {
+          "fired": false,
+          "value": -0.003,
+          "sev": 0.059
+        }
+      },
+      "ts": "2026-06-07T14:45:23.161884+00:00"
+    }
+  ],
+  "errors": []
+}

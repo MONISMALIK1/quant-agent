@@ -1,0 +1,219 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); }
+svg text { font-family: var(--font-sans); }
+.node-group { cursor: pointer; }
+.node-group:hover rect, .node-group:hover circle { opacity: 0.85; }
+.connector { fill: none; stroke-width: 1.5; }
+.legend-item { cursor: pointer; }
+#tooltip {
+  position: absolute;
+  background: var(--color-background-secondary);
+  border: 1px solid var(--color-border-secondary);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--color-text-primary);
+  max-width: 220px;
+  line-height: 1.5;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 10;
+}
+.pill {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 500;
+  margin: 2px;
+  cursor: pointer;
+}
+</style>
+
+<div id="tooltip"></div>
+<svg id="map" width="100%" viewBox="0 0 680 740" role="img">
+<title>The Mathematics of Money Management — Concept Mind Map</title>
+<desc>An interactive mind map showing the core topics and their relationships in Ralph Vince's book.</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+    <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </marker>
+</defs>
+
+<!-- ── Central node ── -->
+<g class="node-group" onclick="showDetail('root')">
+  <ellipse cx="340" cy="370" rx="90" ry="38" fill="#534AB7" stroke="#3C3489" stroke-width="1.5"/>
+  <text x="340" y="364" text-anchor="middle" font-size="13" font-weight="500" fill="#EEEDFE">Money</text>
+  <text x="340" y="381" text-anchor="middle" font-size="13" font-weight="500" fill="#EEEDFE">Management</text>
+</g>
+
+<!-- ── BRANCH 1: Optimal f (top-left) ── -->
+<path class="connector" stroke="#1D9E75" d="M258 348 Q190 280 152 240"/>
+<g class="node-group" onclick="showDetail('optimalf')">
+  <rect x="60" y="200" width="160" height="52" rx="10" fill="#1D9E75" stroke="#0F6E56" stroke-width="1"/>
+  <text x="140" y="222" text-anchor="middle" font-size="13" font-weight="500" fill="#E1F5EE">Optimal f</text>
+  <text x="140" y="240" text-anchor="middle" font-size="11" fill="#9FE1CB">Fixed fractional trading</text>
+</g>
+<!-- Sub-nodes of Optimal f -->
+<path class="connector" stroke="#5DCAA5" d="M100 200 Q78 165 72 140"/>
+<g class="node-group" onclick="showDetail('kelly')">
+  <rect x="28" y="108" width="116" height="40" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+  <text x="86" y="132" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Kelly formula</text>
+</g>
+<path class="connector" stroke="#5DCAA5" d="M152 200 Q158 168 170 148"/>
+<g class="node-group" onclick="showDetail('geomean')">
+  <rect x="110" y="112" width="130" height="40" rx="8" fill="#E1F5EE" stroke="#5DCAA5" stroke-width="1"/>
+  <text x="175" y="136" text-anchor="middle" font-size="12" font-weight="500" fill="#085041">Geometric mean</text>
+</g>
+
+<!-- ── BRANCH 2: Probability Distributions (top) ── -->
+<path class="connector" stroke="#185FA5" d="M320 332 Q310 260 300 220"/>
+<g class="node-group" onclick="showDetail('distributions')">
+  <rect x="194" y="178" width="170" height="52" rx="10" fill="#185FA5" stroke="#0C447C" stroke-width="1"/>
+  <text x="279" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#E6F1FB">Probability</text>
+  <text x="279" y="218" text-anchor="middle" font-size="11" fill="#B5D4F4">Distributions</text>
+</g>
+<path class="connector" stroke="#378ADD" d="M230 178 Q210 148 195 128"/>
+<g class="node-group" onclick="showDetail('normal')">
+  <rect x="124" y="90" width="120" height="38" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+  <text x="184" y="113" text-anchor="middle" font-size="12" font-weight="500" fill="#042C53">Normal dist.</text>
+</g>
+<path class="connector" stroke="#378ADD" d="M310 178 Q316 148 320 128"/>
+<g class="node-group" onclick="showDetail('otherdist')">
+  <rect x="258" y="90" width="128" height="38" rx="8" fill="#E6F1FB" stroke="#85B7EB" stroke-width="1"/>
+  <text x="322" y="113" text-anchor="middle" font-size="12" font-weight="500" fill="#042C53">Other distributions</text>
+</g>
+
+<!-- ── BRANCH 3: Portfolio Theory (top-right) ── -->
+<path class="connector" stroke="#BA7517" d="M370 333 Q398 265 418 225"/>
+<g class="node-group" onclick="showDetail('portfolio')">
+  <rect x="330" y="178" width="168" height="52" rx="10" fill="#BA7517" stroke="#854F0B" stroke-width="1"/>
+  <text x="414" y="200" text-anchor="middle" font-size="13" font-weight="500" fill="#FAEEDA">Portfolio Theory</text>
+  <text x="414" y="218" text-anchor="middle" font-size="11" fill="#FAC775">Markowitz model</text>
+</g>
+<path class="connector" stroke="#EF9F27" d="M390 178 Q380 148 375 128"/>
+<g class="node-group" onclick="showDetail('efficient')">
+  <rect x="310" y="90" width="140" height="38" rx="8" fill="#FAEEDA" stroke="#FAC775" stroke-width="1"/>
+  <text x="380" y="113" text-anchor="middle" font-size="12" font-weight="500" fill="#412402">Efficient frontier</text>
+</g>
+<path class="connector" stroke="#EF9F27" d="M460 178 Q486 148 510 128"/>
+<g class="node-group" onclick="showDetail('cml')">
+  <rect x="454" y="90" width="140" height="38" rx="8" fill="#FAEEDA" stroke="#FAC775" stroke-width="1"/>
+  <text x="524" y="113" text-anchor="middle" font-size="12" font-weight="500" fill="#412402">Capital market line</text>
+</g>
+
+<!-- ── BRANCH 4: Risk Management (right) ── -->
+<path class="connector" stroke="#993C1D" d="M430 370 Q516 370 548 370"/>
+<g class="node-group" onclick="showDetail('risk')">
+  <rect x="548" y="345" width="118" height="52" rx="10" fill="#D85A30" stroke="#993C1D" stroke-width="1"/>
+  <text x="607" y="367" text-anchor="middle" font-size="13" font-weight="500" fill="#FAECE7">Risk</text>
+  <text x="607" y="385" text-anchor="middle" font-size="11" fill="#F5C4B3">Management</text>
+</g>
+<!-- Sub-nodes of Risk -->
+<path class="connector" stroke="#D85A30" d="M618 397 Q632 430 628 452"/>
+<g class="node-group" onclick="showDetail('drawdown')">
+  <rect x="566" y="450" width="118" height="38" rx="8" fill="#FAECE7" stroke="#F0997B" stroke-width="1"/>
+  <text x="625" y="473" text-anchor="middle" font-size="12" font-weight="500" fill="#4A1B0C">Drawdown</text>
+</g>
+<path class="connector" stroke="#D85A30" d="M596 345 Q580 308 566 288"/>
+<g class="node-group" onclick="showDetail('ruin')">
+  <rect x="490" y="258" width="118" height="38" rx="8" fill="#FAECE7" stroke="#F0997B" stroke-width="1"/>
+  <text x="549" y="281" text-anchor="middle" font-size="12" font-weight="500" fill="#4A1B0C">Risk of ruin</text>
+</g>
+
+<!-- ── BRANCH 5: Options Pricing (bottom-right) ── -->
+<path class="connector" stroke="#3B6D11" d="M416 398 Q462 460 480 494"/>
+<g class="node-group" onclick="showDetail('options')">
+  <rect x="424" y="490" width="160" height="52" rx="10" fill="#3B6D11" stroke="#27500A" stroke-width="1"/>
+  <text x="504" y="512" text-anchor="middle" font-size="13" font-weight="500" fill="#EAF3DE">Options Pricing</text>
+  <text x="504" y="530" text-anchor="middle" font-size="11" fill="#C0DD97">Volatility models</text>
+</g>
+<path class="connector" stroke="#639922" d="M504 542 Q510 574 510 598"/>
+<g class="node-group" onclick="showDetail('volatility')">
+  <rect x="448" y="594" width="122" height="38" rx="8" fill="#EAF3DE" stroke="#97C459" stroke-width="1"/>
+  <text x="509" y="617" text-anchor="middle" font-size="12" font-weight="500" fill="#173404">Estimating vol.</text>
+</g>
+
+<!-- ── BRANCH 6: Empirical Techniques (bottom) ── -->
+<path class="connector" stroke="#888780" d="M340 408 Q340 488 340 510"/>
+<g class="node-group" onclick="showDetail('empirical')">
+  <rect x="240" y="510" width="200" height="52" rx="10" fill="#5F5E5A" stroke="#444441" stroke-width="1"/>
+  <text x="340" y="532" text-anchor="middle" font-size="13" font-weight="500" fill="#F1EFE8">Empirical Techniques</text>
+  <text x="340" y="550" text-anchor="middle" font-size="11" fill="#D3D1C7">Serial correlation &amp; runs</text>
+</g>
+<path class="connector" stroke="#888780" d="M280 562 Q250 600 232 620"/>
+<g class="node-group" onclick="showDetail('dependency')">
+  <rect x="144" y="616" width="130" height="38" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+  <text x="209" y="639" text-anchor="middle" font-size="12" font-weight="500" fill="#2C2C2A">Dependency tests</text>
+</g>
+<path class="connector" stroke="#888780" d="M380 562 Q400 598 414 618"/>
+<g class="node-group" onclick="showDetail('mathexp')">
+  <rect x="366" y="614" width="130" height="38" rx="8" fill="#F1EFE8" stroke="#B4B2A9" stroke-width="1"/>
+  <text x="431" y="637" text-anchor="middle" font-size="12" font-weight="500" fill="#2C2C2A">Math expectation</text>
+</g>
+
+<!-- ── BRANCH 7: Asset Allocation (bottom-left) ── -->
+<path class="connector" stroke="#993556" d="M268 398 Q210 460 176 494"/>
+<g class="node-group" onclick="showDetail('allocation')">
+  <rect x="70" y="490" width="172" height="52" rx="10" fill="#993556" stroke="#72243E" stroke-width="1"/>
+  <text x="156" y="512" text-anchor="middle" font-size="13" font-weight="500" fill="#FBEAF0">Asset Allocation</text>
+  <text x="156" y="530" text-anchor="middle" font-size="11" fill="#F4C0D1">Reallocation methods</text>
+</g>
+<path class="connector" stroke="#D4537E" d="M120 542 Q100 584 96 608"/>
+<g class="node-group" onclick="showDetail('insurance')">
+  <rect x="24" y="604" width="138" height="38" rx="8" fill="#FBEAF0" stroke="#ED93B1" stroke-width="1"/>
+  <text x="93" y="627" text-anchor="middle" font-size="12" font-weight="500" fill="#4B1528">Portfolio insurance</text>
+</g>
+
+<!-- ── BRANCH 8: Correlation (left) ── -->
+<path class="connector" stroke="#534AB7" d="M256 380 Q168 390 138 390"/>
+<g class="node-group" onclick="showDetail('correlation')">
+  <rect x="20" y="366" width="120" height="52" rx="10" fill="#534AB7" stroke="#3C3489" stroke-width="1"/>
+  <text x="80" y="388" text-anchor="middle" font-size="13" font-weight="500" fill="#EEEDFE">Correlation</text>
+  <text x="80" y="406" text-anchor="middle" font-size="11" fill="#CECBF6">Portfolio geometry</text>
+</g>
+
+</svg>
+
+<div id="detail-box" style="margin:12px 0 4px;padding:12px 16px;background:var(--color-background-secondary);border-radius:10px;border:1px solid var(--color-border-tertiary);font-size:13px;color:var(--color-text-secondary);line-height:1.6;display:none"></div>
+
+<div style="margin-top:10px;display:flex;flex-wrap:wrap;gap:6px;padding:0 2px">
+  <span style="font-size:11px;color:var(--color-text-tertiary);align-self:center;margin-right:4px">Click any node to explore →</span>
+</div>
+
+<script>
+const details = {
+  root: { title: "The Mathematics of Money Management", body: "Ralph Vince's framework for account management. Covers how to size trades, manage risk, and build optimal portfolios — the mathematical 'machines' beneath every trading decision." },
+  optimalf: { title: "Optimal f", body: "The core concept of the book. Optimal f is the fraction of your bankroll to bet on each trade to maximize geometric growth. It's the fixed-fraction value that produces the highest long-run return without risking ruin." },
+  kelly: { title: "Kelly Formula", body: "A classic formula for position sizing. Vince extends it and shows its relationship to optimal f, demonstrating that Kelly is a special case under certain assumptions." },
+  geomean: { title: "Geometric Mean", body: "The true measure of compound growth. Vince argues that maximizing the geometric mean — not arithmetic mean — is the correct goal for reinvesting traders. Used to find and verify optimal f." },
+  distributions: { title: "Probability Distributions", body: "A deep dive into how trade P&L is distributed. Vince covers normal, lognormal, and parametric techniques to model trade outcomes and find optimal f for each distribution type." },
+  normal: { title: "Normal Distribution", body: "Chapter 3 applies the parametric optimal f to normally distributed trade outcomes — covering moments, Central Limit Theorem, and finding optimal f using the Normal Distribution directly." },
+  otherdist: { title: "Other Distributions", body: "Chapter 4 extends the framework: Kolmogorov-Smirnov tests, uniform, binomial, Poisson, chi-square, and the stable Paretian distribution are all covered with techniques to find optimal f for each." },
+  portfolio: { title: "Portfolio Theory", body: "The Markowitz mean-variance framework explained and extended. Vince shows how optimal f interacts with Modern Portfolio Theory, and how to build portfolios that maximize geometric growth." },
+  efficient: { title: "Efficient Frontier & Geometry", body: "Chapter 6–7 derive the geometric efficient frontier — the set of portfolios that maximize geometric growth for a given level of risk. Includes row-equivalent matrix solutions for correlative relationships." },
+  cml: { title: "Capital Market Line", body: "The Capital Market Lines (CMLs) are derived in Chapter 7, connecting the geometric efficient frontier to the concept of unconstrained portfolios and how optimal f fits in." },
+  risk: { title: "Risk Management", body: "Chapter 8 synthesizes everything into practical risk management: asset allocation across markets, four reallocation methods, margin constraints, and rotating markets." },
+  drawdown: { title: "Drawdown", body: "Vince gives serious treatment to drawdown — the severity, time spent in drawdown (Arc Sine Laws, random walks), and how the choice of f affects the depth and duration of losses." },
+  ruin: { title: "Risk of Ruin", body: "Addressed in the context of volatility and options. Vince frames ruin as a real mathematical boundary — not just a worry — and provides tools to keep optimal f away from it." },
+  options: { title: "Options Pricing", body: "Chapter 5 introduces a European options pricing model valid for all distributions, pricing single long/short options and multiple simultaneous positions — both causal and random relationships." },
+  volatility: { title: "Estimating Volatility", body: "A prerequisite for options pricing and multiple-position sizing. Vince covers how to estimate volatility from trade data and use it within the parametric optimal f framework." },
+  empirical: { title: "Empirical Techniques", body: "Chapter 1 lays the foundation: runs tests, serial correlation, common dependency errors, mathematical expectation, and how to measure a good system using the geometric mean." },
+  dependency: { title: "Dependency Tests", body: "Runs test, serial correlation, turning points, and phase length tests (Appendix C) are used to detect whether trade outcomes are truly independent — a key assumption for fixed-fraction sizing." },
+  mathexp: { title: "Mathematical Expectation", body: "The expected value of a trade distribution. Vince shows why positive mathematical expectation is a necessary condition before applying any money management technique." },
+  allocation: { title: "Asset Allocation", body: "How to allocate capital across multiple markets and trading systems simultaneously. Covers the efficiency loss in simultaneous wagering and how to equalize optimal f across systems." },
+  insurance: { title: "Portfolio Insurance", body: "The fourth reallocation technique. Vince discusses dynamic portfolio insurance — a method of rebalancing that protects against catastrophic loss while preserving upside participation." },
+  correlation: { title: "Correlation & Portfolio Geometry", body: "Chapters 6–7 use row-equivalent matrices and linear systems to derive correlative relationships between markets, enabling construction of the geometric efficient frontier." },
+};
+
+function showDetail(key) {
+  const d = details[key];
+  if (!d) return;
+  const box = document.getElementById('detail-box');
+  box.style.display = 'block';
+  box.innerHTML = '<strong style="color:var(--color-text-primary);font-size:14px">' + d.title + '</strong><br>' + d.body;
+}
+</script>
