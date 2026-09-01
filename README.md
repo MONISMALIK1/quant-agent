@@ -4,7 +4,7 @@
 
 A trend-following momentum strategy wrapped in institutional-grade risk control, online learning, and an autonomous market-watch layer — built to tell the truth about itself.
 
-`Paper-trading only` · `Real Binance market data` · `81 tests passing` · `Honest by design`
+`Paper-trading only` · `Real Binance market data` · `92 tests passing` · `Honest by design`
 
 ---
 
@@ -116,7 +116,7 @@ quant-agent/
 ├── config.py             # all settings (capital, risk, thresholds, keys)
 ├── main.py               # entry point
 ├── run_paper_trading.py  # run a paper-trading session
-└── test_*.py             # test suites (81 tests)
+└── test_*.py             # test suites (92 tests)
 ```
 
 ---
@@ -160,7 +160,7 @@ python3 test_dashboard.py
 
 ## Engineering integrity
 
-- **81 automated tests** across the math engine and learning layers
+- **92 automated tests** across the math engine, learning layers, and forward tracker
 - **Walk-forward exits on real forward prices** — no simulated or assumed fills
 - **Self-healing risk state** — circuit breakers trip on breach, re-arm on recovery
 - **Full audit trail** — every session, trade, signal, and anomaly persisted to SQLite
