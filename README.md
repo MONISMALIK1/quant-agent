@@ -1,5 +1,7 @@
 # ⚡ Quant Agent
 
+[![tests](https://github.com/MONISMALIK1/quant-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/MONISMALIK1/quant-agent/actions/workflows/tests.yml)
+
 ### An adaptive, self-supervising crypto trading system
 
 A trend-following momentum strategy wrapped in institutional-grade risk control, online learning, and an autonomous market-watch layer — built to tell the truth about itself.
@@ -153,7 +155,7 @@ python3 run_paper_trading.py      # run a paper-trading session
 ```bash
 python3 test_layers.py
 python3 test_learning.py
-python3 test_dashboard.py
+python3 test_forward_tracker.py
 ```
 
 ---
@@ -180,7 +182,7 @@ That honesty is the point. The infrastructure is built to host a *better* signal
 
 ## License
 
-No license is currently specified. All rights reserved by the author. Provided for educational and portfolio purposes only — **not financial advice.**
+MIT. See [LICENSE](LICENSE). Provided for educational and portfolio purposes only — **not financial advice.**
 
 ## Author
 
